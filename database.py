@@ -4,7 +4,10 @@ import time
 from datetime import datetime, timedelta
 import os
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reports.db')
+if os.environ.get('VERCEL') == '1':
+    DB_PATH = '/tmp/reports.db'
+else:
+    DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reports.db')
 
 def get_connection():
     return sqlite3.connect(DB_PATH)
